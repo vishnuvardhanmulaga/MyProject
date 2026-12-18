@@ -1,0 +1,433 @@
+1.print sum of even and odd numbers in array
+
+
+public class Main {
+    public static void main(String[] args) {
+        int[] arr = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+        int sumeven=0;
+        int sumodd=0;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] % 2 == 0) {
+                sumeven=sumeven+arr[i];
+            }
+            else if(arr[i]%2!=0)
+            {
+                sumodd=sumodd+arr[i];
+            }
+        }
+        System.out.println("the even sum is "+sumeven);
+        System.out.println("the odd sum is "+sumodd);
+    }
+}
+
+
+
+2.check two arrays equal or not 
+
+import java.util.Arrays;
+public class Main {
+    public static void main(String[] args) {
+ 
+        int[] array1 = {1, 2, 3, 4, 5};
+        int[] array2 = {1, 2, 3, 4, 5};
+
+        boolean status = true;
+        Arrays.sort(array1);
+        Arrays.sort(array2);
+        
+        if (array1.length == array2.length) {
+
+            for (int i = 0; i < array1.length; i++) {
+                if (array1[i] != array2[i]) {
+                    status = false;
+                    break;
+                }
+            }
+        } 
+        else {
+            status = false;
+        }
+
+        if (status == true) {
+            System.out.println("The arrays are equal.");
+        } else {
+            System.out.println("The arrays are not equal.");
+        }
+    }
+}
+
+
+
+----->by using equals method(sorting mandatory)
+
+
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] array1 = {1, 2, 3, 4, 5};
+        int[] array2 = {5, 4, 3, 2, 1};
+
+        Arrays.sort(array1);
+        Arrays.sort(array2);
+
+        boolean status = Arrays.equals(array1, array2);
+
+        
+        if (status==true) {
+            System.out.println("The arrays are equal.");
+        } else {
+            System.out.println("The arrays are not equal.");
+        }
+    }
+}
+
+
+
+3.finding min and max value with out sorting
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] numbers = {3, 5, 7, 2, 8, -1, 4, 10, 12};
+
+        int min = numbers[0];
+        int max = numbers[0];
+
+        for (int i = 1; i < numbers.length; i++) {
+            if (numbers[i] < min) {
+                min = numbers[i];
+            }
+            if (numbers[i] > max) {
+                max = numbers[i]; 
+            }
+        }
+        System.out.println("Minimum value in the array: " + min);
+        System.out.println("Maximum value in the array: " + max);
+    }
+}
+
+
+
+
+4.Second max val
+
+public class Main{
+
+	public static void main(String[] args) {
+		
+		int [] arr = {-500,-200,-100,-100,-300};
+		
+		int max = Integer.MIN_VALUE;      //-2,147,483,648 
+		int secondMax = Integer.MIN_VALUE;
+		
+		for(int i=0; i<arr.length; i++) {
+			
+			if(arr[i]>max) {
+				secondMax = max;
+				max = arr[i];
+			}
+			else if(arr[i]>secondMax && arr[i]!=max) {
+				secondMax = arr[i];
+			}
+			
+		}
+		
+		System.out.println(max);
+		System.out.println(secondMax);
+		
+		
+	}
+
+
+}
+
+5.second min value
+
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        int[] arr = {-500,-500,-200, -100, -300};
+
+        int min = Integer.MAX_VALUE;
+        int secondMin = Integer.MAX_VALUE;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] < min) {
+                secondMin = min;
+                min = arr[i];
+            } else if (arr[i] < secondMin && arr[i] != min) {
+                secondMin = arr[i];
+            }
+
+        }
+
+        System.out.println("Minimum: " + min);
+        System.out.println("Second Minimum: " + secondMin);
+    }
+}
+
+
+6.Replace elements
+
+Sample Input 1:
+7
+1 2 3 4 5 6 7
+
+
+Sample Output 1:
+27 26 25 24 23 22 21
+
+
+Sample Input 2:
+5
+1 2 3 4 5
+
+
+Sample Output 2:
+14 13 12 11 10
+
+
+
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4, 5};
+        int size = arr.length; 
+        int sum = 0;
+
+        for (int i = 0; i < size; i++) {
+            sum += arr[i];
+        }
+
+        for (int i = 0; i < size; i++) {
+            arr[i] = sum - arr[i];
+        }
+
+        for (int i = 0; i < size; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+7.Sample Input 1:
+10
+10 20 30 40 50 60 70 80 90 100
+
+
+Sample Output 1:
+540 520 490 450 400 340 270 190 100 0
+
+
+Sample Input 2:
+5
+11 22 33 44 55
+
+
+Sample Output 2:
+154 132 99 55 0
+
+1, 2, 3, 4, 5;
+
+14 12 9 5 0 
+
+public class Main {
+    public static void main(String[] args) {
+
+        int[] arr = {1, 2, 3, 4, 5};
+        int size = arr.length; 
+        int sum = 0;
+
+        for (int i = 0; i < size; i++) {
+            sum += arr[i];
+            
+        }
+
+        for (int i = 0; i < size; i++) {
+            arr[i] = sum - arr[i];
+            sum=arr[i];
+        }
+
+        for (int i = 0; i < size; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+
+
+8.Swapping the element using position
+
+5--size
+10 20 30 40 50
+1---pos1
+4---pos2
+1 5 3 4 2 
+
+
+
+
+import java.util.Scanner;
+class Main
+{
+  public static void main(String[] args)
+  {
+    int[] arr ={1,2,3,4,5};
+    Scanner sc = new Scanner(System.in);
+    int pos1=sc.nextInt();
+    int pos2=sc.nextInt();
+    
+    int ind,temp;
+    if(pos1<0 || pos2<0 || pos1>=arr.length || pos2>=arr.length)
+    {
+      System.out.print("Invalid");
+    }
+    else
+    {
+      temp=arr[pos1];
+      arr[pos1]=arr[pos2];
+      arr[pos2]=temp;
+    }
+    for(ind=0;ind<arr.length;ind++)
+    {
+        System.out.print(arr[ind]+" ");
+    }
+  }
+}
+
+
+9.Reverse an array
+
+
+public class Main 
+{
+    public static void main(String args[])
+    {
+        int arr[]={1,2,3,4,5};
+        int start=0;
+        int end =arr.length-1;
+        while(start<end)
+        {
+            int temp = arr[start];
+            arr[start] = arr[end];
+            arr[end] = temp;
+            start++;
+            end--;
+        }
+        System.out.println("reverse values");
+        for(int i=0;i<arr.length;i++)
+        {
+            System.out.print(arr[i]+" ");
+        }
+    }
+}
+
+10.Palindrome or not
+
+public class Main{
+    public static void main(String[] args) {
+        int[] array = {10, 20, 30, 20, 10};
+        boolean isPalindrome = true;
+        int left = 0, right = array.length - 1;
+        while (left < right) {
+            if (array[left] != array[right]) {
+                isPalindrome = false;
+                break;
+            }
+            left++;
+            right--;
+        }
+        if(isPalindrome==true){
+        System.out.println("palindrome");
+        }
+        else
+        {
+            System.out.println("not palindrome");
+        }
+    }
+}
+
+11.Moving zeros to last
+
+public class Main {
+    public static void main(String[] args) {
+        int[] array={1,0,2,3,0,4};
+        int nonZeroIndex = 0;
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] != 0) {
+                array[nonZeroIndex] = array[i];
+                nonZeroIndex++;
+            }
+        }
+        while (nonZeroIndex < array.length) {
+            array[nonZeroIndex] = 0;
+            nonZeroIndex++;
+        }
+        for (int num : array) {
+            System.out.print(num + " ");
+        }
+    }
+}
+
+12.Remove the duplicates and finding unique values
+
+
+
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+        int[] nums = {1, 1, 2, 2, 3, 4};
+        int j =1; 
+        for (int i = 1; i < nums.length; i++) {
+            if (nums[i] != nums[i-1]) {
+                nums[j] = nums[i]; 
+                j++;
+    
+            }
+        }
+        
+        
+        System.out.print("Modified array: ");
+        for (int k = 0; k < j; k++) {
+            System.out.print(nums[k] + " ");
+        }
+    }
+}
+
+Predefined Methods in Arrays
+1. sort(): Sorts array elements in ascending order.
+Syntax:
+java
+CopyEdit
+Arrays.sort(arrayName);
+2. toString(): Converts array elements to a string format.
+Syntax:
+java
+CopyEdit
+Arrays.toString(arrayName);
+3. equals(): Compares two arrays for equality.
+Syntax:
+java
+CopyEdit
+boolean result = Arrays.equals(array1, array2);
+4. mismatch(): Returns the first index where elements in two arrays differ or -1 if they are
+the same.
+Syntax:
+java
+CopyEdit
+int index = Arrays.mismatch(array1, array2);
+5. binarySearch(): Finds the index of a specific element in a sorted array. Returns a
+negative value if the element is not found.
+Syntax:
+java
+CopyEdit
+int index = Arrays.binarySearch(arrayName, element);
+6. copyOfRange(): Copies a range of elements from one array to another.
+Syntax:
+java
+CopyEdit
+datatype[] newArray = Arrays.copyOfRange(arrayName, startIndex, endIndex);
